@@ -1,0 +1,100 @@
+{
+  "kind": "collectionType",
+  "collectionName": "orders",
+  "info": {
+    "singularName": "order",
+    "pluralName": "orders",
+    "displayName": "Order",
+    "description": "Customer orders. Admin can update status: Processing → Shipped → Delivered, or Cancelled."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "orderId": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "orderDate": {
+      "type": "datetime",
+      "required": true
+    },
+    "orderStatus": {
+      "type": "enumeration",
+      "enum": [
+        "Processing",
+        "Shipped",
+        "Delivered",
+        "Cancelled"
+      ],
+      "default": "Processing",
+      "required": true,
+      "description": "Order fulfillment status. Admin can change: Processing → Shipped → Delivered, or Cancelled."
+    },
+    "subtotal": {
+      "type": "decimal",
+      "required": true
+    },
+    "shippingFee": {
+      "type": "decimal",
+      "default": 0
+    },
+    "discount": {
+      "type": "decimal",
+      "default": 0
+    },
+    "totalAmount": {
+      "type": "decimal",
+      "required": true
+    },
+    "paymentMethod": {
+      "type": "enumeration",
+      "enum": [
+        "Card",
+        "Cash on Delivery"
+      ],
+      "required": true
+    },
+    "deliveryAddressLabel": {
+      "type": "string"
+    },
+    "deliveryAddress": {
+      "type": "text"
+    },
+    "promoCode": {
+      "type": "string"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "order-component.order-item",
+      "pluginOptions": {
+        "content-manager": {
+          "visible": true
+        }
+      }
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
+    },
+    "shippingOption": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::shipping-option.shipping-option",
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
+    }
+  }
+}

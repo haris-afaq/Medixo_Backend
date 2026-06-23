@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_order_component_order_items",
+  "info": {
+    "displayName": "Order Item",
+    "description": "Individual medicine item within an order"
+  },
+  "options": {},
+  "attributes": {
+    "medicine": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::medicine.medicine"
+    },
+    "quantity": {
+      "type": "integer",
+      "required": true,
+      "default": 1
+    },
+    "price": {
+      "type": "decimal",
+      "required": true
+    }
+  }
+}

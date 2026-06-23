@@ -1,0 +1,59 @@
+{
+  "kind": "collectionType",
+  "collectionName": "medicines",
+  "info": {
+    "singularName": "medicine",
+    "pluralName": "medicines",
+    "displayName": "Medicine"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "price": {
+      "type": "decimal",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category",
+      "inversedBy": "medicines"
+    },
+    "isRecommended": {
+      "type": "boolean"
+    },
+    "stock": {
+      "type": "integer"
+    },
+    "Ingradients": {
+      "type": "component",
+      "component": "medicine-component.ingradients",
+      "repeatable": true
+    },
+    "Usage": {
+      "type": "component",
+      "component": "medicine-component.usage",
+      "repeatable": true
+    }
+  }
+}

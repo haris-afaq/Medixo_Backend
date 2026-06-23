@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_medicine_component_ingradients",
+  "info": {
+    "displayName": "Ingradients"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "weight": {
+      "type": "biginteger"
+    }
+  },
+  "config": {}
+}

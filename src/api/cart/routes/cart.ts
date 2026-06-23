@@ -1,0 +1,7 @@
+/**
+ * Cart core routes
+ */
+
+import { factories } from '@strapi/strapi';
+
+export default factories.createCoreRouter('api::cart.cart');
